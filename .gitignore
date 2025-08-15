@@ -1,0 +1,9 @@
+# Secrets file containing API keys - never commit this!
+secrets.js
+
+# Other common files to ignore
+node_modules/
+.env
+.env.local
+.DS_Store
+*.log

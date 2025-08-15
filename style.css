@@ -1,0 +1,466 @@
+/* —— basic reset —— */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* —— body + fonts —— */
+body {
+  /* Helvetica Now Display for body text & search fields */
+  font-family: "Helvetica Now Display", "Inter", "Helvetica Neue", "Helvetica",
+    Arial, sans-serif;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  /* Soft beige background closest to white */
+  background-color: #fefcf8;
+  min-height: 100vh;
+}
+
+.page-wrapper {
+  width: 90%;
+  max-width: 900px;
+}
+
+/* header */
+.site-header {
+  text-align: center;
+  padding-top: 50px;
+  margin-bottom: 40px;
+}
+
+.logo {
+  height: 60px;
+  margin-bottom: 20px;
+}
+
+.site-title {
+  /* Halesworth eText for menus/headers */
+  font-family: "Halesworth eText", "Montserrat", Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #000;
+  letter-spacing: -0.5px;
+}
+
+.site-subtitle {
+  /* Helvetica Now Display for body text */
+  font-family: "Helvetica Now Display", "Inter", "Helvetica Neue", "Helvetica",
+    Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 300;
+  color: #666;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+
+/* chat window */
+.chatbox {
+  margin: 40px 0;
+  /* Rounded container with drop shadow */
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  padding: 32px;
+  /* Center-aligned container */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chat-window {
+  width: 100%;
+  height: 400px;
+  border: none;
+  border-radius: 16px;
+  padding: 24px;
+  /* Helvetica Now Display for body text */
+  font-family: "Helvetica Now Display", "Inter", "Helvetica Neue", "Helvetica",
+    Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-y: auto;
+  background: #fafafa;
+  /* Remove white-space: pre-line to use HTML formatting instead */
+  /* Subtle inner shadow */
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* messages */
+.msg {
+  margin-bottom: 20px;
+  line-height: 1.7;
+  /* Helvetica Now Display for body text */
+  font-family: "Helvetica Now Display", "Inter", "Helvetica Neue", "Helvetica",
+    Arial, sans-serif;
+  padding: 12px 0;
+  /* Better spacing for readability */
+  word-wrap: break-word;
+}
+
+.msg.user {
+  color: #000;
+  font-weight: 500;
+}
+
+/* Typing cursor animation for AI messages */
+.msg.ai.typing::after {
+  content: "|";
+  animation: blink 1s infinite;
+  color: #333;
+}
+
+/* Smooth typing dots animation */
+.msg.ai {
+  color: #555;
+  font-weight: 400;
+  /* Add smooth transition for typing effects */
+  transition: opacity 0.1s ease;
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* input row */
+.chat-form {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+  width: 100%;
+  align-items: center;
+}
+
+.chat-form input {
+  flex: 1;
+  padding: 16px 20px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  /* Helvetica Now Display for search fields */
+  font-family: "Helvetica Now Display", "Inter", "Helvetica Neue", "Helvetica",
+    Arial, sans-serif;
+  font-size: 16px;
+  background: #ffffff;
+  transition: all 0.2s ease;
+  /* Subtle shadow */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.chat-form input:focus {
+  outline: none;
+  border-color: #000;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+.chat-form input::placeholder {
+  color: #999;
+  font-weight: 300;
+}
+
+.chat-form button {
+  /* Halesworth eText for headers/menu */
+  font-family: "Halesworth eText", "Montserrat", Arial, sans-serif;
+  font-size: 18px;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  /* Premium button shadow */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+}
+
+.chat-form button .material-icons {
+  font-size: 24px;
+}
+
+.chat-form button:hover {
+  background: #333;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+}
+
+.chat-form button:focus {
+  outline: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24), 0 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+.chat-form button:active {
+  transform: translateY(0);
+}
+
+/* visually hidden */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* footer */
+.site-footer {
+  margin: 60px 0 40px;
+  text-align: center;
+  /* Helvetica Now Display for body text */
+  font-family: "Helvetica Now Display", "Inter", "Helvetica Neue", "Helvetica",
+    Arial, sans-serif;
+  font-size: 14px;
+  color: #888;
+  font-weight: 300;
+}
+
+/* Style for L'Oréal copyright link */
+.site-footer p a {
+  color: #000;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.site-footer p a:hover {
+  color: #666;
+}
+
+.site-footer nav {
+  margin-top: 16px;
+}
+
+.site-footer a {
+  margin: 0 12px;
+  color: #000;
+  text-decoration: none;
+  /* Halesworth eText for navigation/menu */
+  font-family: "Halesworth eText", "Montserrat", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  transition: color 0.2s ease;
+}
+
+.site-footer a:hover {
+  color: #666;
+}
+
+/* ===== MOBILE RESPONSIVE STYLES ===== */
+
+/* Tablet styles - screens smaller than 768px */
+@media (max-width: 768px) {
+  .page-wrapper {
+    width: 95%;
+    padding: 0 10px;
+  }
+
+  .site-header {
+    padding-top: 30px;
+    margin-bottom: 30px;
+  }
+
+  .logo {
+    height: 50px;
+    margin-bottom: 15px;
+  }
+
+  .site-title {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .site-subtitle {
+    font-size: 16px;
+    padding: 0 10px;
+  }
+
+  .chatbox {
+    margin: 30px 0;
+    padding: 24px;
+    border-radius: 16px;
+  }
+
+  .chat-window {
+    height: 350px;
+    padding: 20px;
+    font-size: 15px;
+  }
+
+  .chat-form {
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .chat-form input {
+    padding: 14px 16px;
+    font-size: 15px;
+  }
+
+  .chat-form button {
+    width: 50px;
+    height: 50px;
+    padding: 14px;
+  }
+
+  .site-footer {
+    margin: 40px 0 30px;
+  }
+
+  .site-footer nav {
+    margin-top: 12px;
+  }
+
+  .site-footer a {
+    margin: 0 8px;
+    font-size: 12px;
+  }
+}
+
+/* Mobile styles - screens smaller than 480px */
+@media (max-width: 480px) {
+  .page-wrapper {
+    width: 100%;
+    padding: 0 15px;
+  }
+
+  .site-header {
+    padding-top: 20px;
+    margin-bottom: 20px; /* Reduced from 25px */
+  }
+
+  .logo {
+    height: 40px; /* Reduced from 45px */
+    margin-bottom: 10px; /* Reduced from 12px */
+  }
+
+  .site-title {
+    font-size: 22px; /* Reduced from 24px */
+    margin-bottom: 6px; /* Reduced from 8px */
+    letter-spacing: -0.3px;
+  }
+
+  .site-subtitle {
+    font-size: 13px; /* Reduced from 14px */
+    padding: 0 15px;
+    line-height: 1.4;
+  }
+
+  .chatbox {
+    margin: 15px 0; /* Reduced from 20px 0 */
+    padding: 16px; /* Reduced from 20px */
+    border-radius: 12px;
+  }
+
+  .chat-window {
+    height: 250px; /* Reduced from 300px */
+    padding: 14px; /* Reduced from 16px */
+    font-size: 14px;
+    border-radius: 12px;
+  }
+
+  .msg {
+    margin-bottom: 12px; /* Reduced from 16px */
+    padding: 6px 0; /* Reduced from 8px 0 */
+    line-height: 1.5; /* Reduced from 1.6 */
+  }
+
+  .chat-form {
+    gap: 8px; /* Reduced from 10px */
+    margin-top: 12px; /* Reduced from 16px */
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .chat-form input {
+    padding: 14px; /* Reduced from 16px */
+    font-size: 16px; /* Prevent zoom on iOS */
+    border-radius: 10px;
+    margin-bottom: 6px; /* Reduced from 8px */
+  }
+
+  .chat-form button {
+    width: 100%;
+    height: 44px; /* Reduced from 48px */
+    border-radius: 10px;
+    justify-content: center;
+  }
+
+  .chat-form button .material-icons {
+    font-size: 18px; /* Reduced from 20px */
+  }
+
+  .site-footer {
+    margin: 20px 0 15px; /* Reduced from 30px 0 20px */
+    font-size: 11px; /* Reduced from 12px */
+  }
+
+  .site-footer nav {
+    margin-top: 8px; /* Reduced from 10px */
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* Reduced from 8px */
+  }
+
+  .site-footer a {
+    margin: 0;
+    font-size: 10px; /* Reduced from 11px */
+    display: block;
+  }
+
+  /* Make copyright text smaller on mobile */
+  .site-footer p {
+    font-size: 10px; /* Reduced from 11px */
+    line-height: 1.4;
+  }
+}
+
+/* Very small mobile styles - screens smaller than 320px */
+@media (max-width: 320px) {
+  .site-title {
+    font-size: 18px; /* Reduced from 20px */
+  }
+
+  .site-subtitle {
+    font-size: 12px; /* Reduced from 13px */
+  }
+
+  .chatbox {
+    padding: 12px; /* Reduced from 16px */
+    margin: 10px 0; /* Reduced from default */
+  }
+
+  .chat-window {
+    height: 200px; /* Reduced from 250px */
+    padding: 10px; /* Reduced from 12px */
+  }
+
+  .chat-form input {
+    padding: 12px; /* Reduced from 14px */
+  }
+
+  .chat-form button {
+    height: 40px; /* Reduced from 44px */
+  }
+
+  .site-footer {
+    margin: 15px 0 10px; /* Further reduced */
+  }
+}
