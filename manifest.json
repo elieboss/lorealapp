@@ -1,0 +1,15 @@
+{
+  "name": "L'Oréal Beauty Assistant",
+  "short_name": "Beauty Assistant",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fff",
+  "theme_color": "#fff",
+  "icons": [
+    {
+      "src": "img/loreal-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
